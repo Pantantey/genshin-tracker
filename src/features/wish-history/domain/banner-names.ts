@@ -8,19 +8,19 @@
  */
 
 /** Character Event Wish — slug of the currently featured 5★ character. */
-export const CHARACTER_BANNER_NAME = "skirk";
+export const CHARACTER_BANNER_NAME = "mitya";
 
 export const CHARACTER_FEATURED_ITEMS: string[] = [
-  "mika",
-  "candace",
-  "dahlia",
+  "valeriy",
+  "charlotte",
+  "rosaria",
 ];
 
 /** Weapon Event Wish — main weapon. */
-export const WEAPON_BANNER_NAME = "azurelight";
+export const WEAPON_BANNER_NAME = "starsealed_edict";
 
 /** Weapon Event Wish — second featured weapon. */
-export const WEAPON_BANNER_NAME_2 = "symphonist_of_scents";
+export const WEAPON_BANNER_NAME_2 = "splendor_of_tranquil_waters";
 
 /** Standard Wish — slug of the currently displayed standard 5★ character. */
 export const STANDARD_BANNER_NAME = "mona";

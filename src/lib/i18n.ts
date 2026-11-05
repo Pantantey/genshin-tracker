@@ -171,6 +171,8 @@ export const messages = {
   "weapons.beyond_the_chrysalis.name": { en: "Beyond the Chrysalis", es: "Allende la Crisálida" },
   "weapons.hymn_of_the_maelstrom.name": { en: "Hymn of the Maelstrom", es: "Himno del Vórtice" },
   "weapons.thrilling_Tales_of_dragon_slayers.name": { en: "Thrilling Tales of Dragon Slayers", es: "Cuentos de Cazadores de Dragones" },
+  "weapons.starsealed_edict.name": { en: "Starsealed Edict", es: "Edicto Selloastral" },
+  "weapons.splendor_of_tranquil_waters.name": { en: "Splendor of Tranquil Waters", es: "Fulgor de las Aguas Calmas" },
 
   // Artifacts
   "artifacts.scholar.twoPieceBonus": { en: "2 piece: ", es: "2 piezas: " },

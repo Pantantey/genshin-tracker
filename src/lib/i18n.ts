@@ -173,6 +173,8 @@ export const messages = {
   "weapons.thrilling_Tales_of_dragon_slayers.name": { en: "Thrilling Tales of Dragon Slayers", es: "Cuentos de Cazadores de Dragones" },
   "weapons.starsealed_edict.name": { en: "Starsealed Edict", es: "Edicto Selloastral" },
   "weapons.splendor_of_tranquil_waters.name": { en: "Splendor of Tranquil Waters", es: "Fulgor de las Aguas Calmas" },
+  "weapons.silverdawn.name": { en: "Silverdawn", es: "Alba Argéntea" },
+  "weapons.torrents_of_spring.name": { en: "Torrents of Spring", es: "Marea de la Primavera" },
 
   // Artifacts
   "artifacts.scholar.twoPieceBonus": { en: "2 piece: ", es: "2 piezas: " },

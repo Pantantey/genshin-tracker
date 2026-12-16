@@ -11,9 +11,9 @@
 export const CHARACTER_BANNER_NAME = "anastasya";
 
 export const CHARACTER_FEATURED_ITEMS: string[] = [
-  "valeriy",
-  "charlotte",
-  "rosaria",
+  "alyosha",
+  "layla",
+  "sucrose",
 ];
 
 /** Weapon Event Wish — main weapon. */

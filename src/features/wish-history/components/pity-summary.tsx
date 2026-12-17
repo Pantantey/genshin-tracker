@@ -34,13 +34,20 @@ function localizeWeaponBannerName(
 
 export interface PitySummaryProps {
   banner: BannerType;
-  /** Independent 4-star pity counter. */
-  pity4: RarityPityResult;
-  /** Independent 5-star pity counter. */
-  pity5: RarityPityResult;
-  outcome: OutcomeResult;
-  /** Total stored wishes for this banner (diagnostic + comparison with the game). */
-  total: number;
+  /**
+   * Independent 4-star pity counter. Null when there is no account loaded,
+   * in which case the summary renders "?" placeholders.
+   */
+  pity4: RarityPityResult | null;
+  /** Independent 5-star pity counter. Null when there is no account loaded. */
+  pity5: RarityPityResult | null;
+  /** 50/50 outcome state. Null when there is no account loaded. */
+  outcome: OutcomeResult | null;
+  /**
+   * Total stored wishes for this banner (diagnostic + comparison with the
+   * game). Null when there is no account loaded.
+   */
+  total: number | null;
 }
 
 export function PitySummary({
@@ -147,17 +154,36 @@ export function PitySummary({
 
       <div className="grid w-full flex-1 grid-cols-1 divide-y divide-borders">
 
-        <SummaryItem label={t("summary.pity4")} value={`${pity4.currentPity} / 10`} />
-        <SummaryItem label={t("summary.pity5")} value={`${pity5.currentPity} / ${banner === "weapon" ? 80 : 90}`} />
+        <SummaryItem
+          label={t("summary.pity4")}
+          value={pity4 ? `${pity4.currentPity} / 10` : "? / 10"}
+        />
+        <SummaryItem
+          label={t("summary.pity5")}
+          value={
+            pity5
+              ? `${pity5.currentPity} / ${banner === "weapon" ? 80 : 90}`
+              : `? / ${banner === "weapon" ? 80 : 90}`
+          }
+        />
         {/* The next-5★ guarantee state is only meaningful for the Character
             Event Wish, where the 50/50 mechanic applies. */}
         {banner === "character" && (
           <SummaryItem
             label={t("summary.nextFive")}
-            value={outcome.currentState === "guaranteed" ? t("summary.guaranteed") : t("summary.fiftyFifty")}
+            value={
+              outcome
+                ? outcome.currentState === "guaranteed"
+                  ? t("summary.guaranteed")
+                  : t("summary.fiftyFifty")
+                : "?"
+            }
           />
         )}
-        <SummaryItem label={t("summary.totalWishes")} value={String(total)} />
+        <SummaryItem
+          label={t("summary.totalWishes")}
+          value={total !== null ? String(total) : "?"}
+        />
       </div>
     </section>
   );

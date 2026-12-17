@@ -117,19 +117,39 @@ export default function Home() {
         )}
 
         {controller.status === "ready" && controller.wishes.length === 0 && (
-          <div className="rounded-lg border border-dashed border-borders p-8 text-center">
-            <p className="font-medium text-text-black">{t("home.emptyTitle")}</p>
-            <p className="mt-1 text-sm text-text-black">
-              {t("home.emptyBefore")}{" "}
-              <Link
-                href="/import"
-                className="font-medium text-links underline underline-offset-2 hover:text-links"
-              >
-                {t("home.emptyLink")}
-              </Link>{" "}
-              {t("home.emptyAfter")}
-            </p>
-          </div>
+          <>
+            {/* Banner window with the three wish banners. With no account
+                loaded the summary shows "?" placeholders instead of pity. */}
+            <div>
+              <BannerTabs
+                selected={selectedBanner}
+                onSelect={handleBannerSelect}
+              />
+              <div className="overflow-hidden rounded-b-xl border border-borders border-t-0 bg-bg-cards/60">
+                <PitySummary
+                  banner={selectedBanner}
+                  pity4={null}
+                  pity5={null}
+                  outcome={null}
+                  total={null}
+                />
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-dashed border-borders p-8 text-center">
+              <p className="font-medium text-text-black">{t("home.emptyTitle")}</p>
+              <p className="mt-1 text-sm text-text-black">
+                {t("home.emptyBefore")}{" "}
+                <Link
+                  href="/import"
+                  className="font-medium text-links underline underline-offset-2 hover:text-links"
+                >
+                  {t("home.emptyLink")}
+                </Link>{" "}
+                {t("home.emptyAfter")}
+              </p>
+            </div>
+          </>
         )}
 
         {controller.status === "ready" && controller.wishes.length > 0 && (

@@ -294,6 +294,15 @@ export const messages = {
     en: "No pulls match this filter yet.",
     es: "Aún no hay tiradas que coincidan con este filtro.",
   },
+
+  // 404 page
+  "notFound.title": { en: "Page not found", es: "Página no encontrada" },
+  "notFound.body": {
+    en: "This page vanished into the Ley Lines. Spend your Resin wisely and head back to safer ground.",
+    es: "Esta página se desvaneció en las Líneas Ley. Gasta tu Resina con sabiduría y vuelve a terreno seguro.",
+  },
+  "notFound.home": { en: "Back to home", es: "Volver al inicio" },
+  "notFound.builds": { en: "Explore builds", es: "Explorar builds" },
   // Ko-fi support
   "ko-fi.title": {
     en: "Is Genshin-Info.site useful to you?",

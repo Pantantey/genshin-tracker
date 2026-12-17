@@ -206,3 +206,56 @@ body {
 .light .hero-cta:hover {
   opacity: 0.9;
 }
+
+/* 404 page: gold-gradient "404" number. The solid color is a fallback for
+   browsers without `background-clip: text` support. */
+.not-found-code {
+  color: var(--rarity-5-star);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .not-found-code {
+    background-image: linear-gradient(
+      to bottom,
+      var(--wish-name),
+      var(--rarity-5-star) 55%,
+      var(--border-5-star)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 14px rgba(235, 133, 31, 0.35));
+  }
+}
+
+/* 404 page: gentle float for the character portrait. */
+@keyframes not-found-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.not-found-float {
+  animation: not-found-float 6s ease-in-out infinite;
+}
+
+/* 404 page: slow breathing glow behind the portrait. */
+@keyframes not-found-aura {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.not-found-aura {
+  animation: not-found-aura 6s ease-in-out infinite;
+}
